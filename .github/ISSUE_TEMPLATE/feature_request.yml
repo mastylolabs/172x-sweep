@@ -1,0 +1,19 @@
+name: Feature / Rule Proposal
+description: Propose a new read-only artifact rule or CLI enhancement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the artifact location or feature and why it belongs in 172X Sweep.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety & read-only check
+      description: Confirm this stays 100% read-only (no deletion, subprocess, or network) and state whether the classification should be SAFE, REVIEW, or PROTECTED.
+    validations:
+      required: true

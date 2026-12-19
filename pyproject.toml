@@ -1,0 +1,71 @@
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "172x-sweep"
+version = "0.1.0"
+description = "Read-only developer workstation disk inventory with SAFE/REVIEW/PROTECTED safety classification"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Mastylo Labs LLC" }]
+keywords = [
+    "cli",
+    "disk-usage",
+    "developer-tools",
+    "read-only",
+    "macos",
+    "linux",
+    "172x",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Filesystems",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+dependencies = ["typer>=0.16,<1", "rich>=14,<15"]
+
+[project.urls]
+Homepage = "https://172x.ai/sweep"
+Repository = "https://github.com/mastylolabs/172x-sweep"
+Issues = "https://github.com/mastylolabs/172x-sweep/issues"
+Changelog = "https://github.com/mastylolabs/172x-sweep/blob/main/CHANGELOG.md"
+
+[project.entry-points."172x.commands"]
+sweep = "sweep.cli:create_app"
+
+[dependency-groups]
+dev = ["mypy>=1.17", "pytest>=8.4", "radon>=6", "ruff>=0.12"]
+
+[tool.uv.build-backend]
+module-name = "sweep"
+
+[tool.uv.build-backend.data]
+scripts = "scripts"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-include = ["scripts/sweep"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "ARG", "PTH", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-config --strict-markers"

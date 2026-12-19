@@ -1,0 +1,11 @@
+#!python
+"""Disable bytecode writes before importing any product or dependency module."""
+
+import sys
+
+sys.dont_write_bytecode = True
+
+# A normal console entry point would import Sweep before this flag could be set.
+from sweep import main  # noqa: E402
+
+main()

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private)
+    url: https://github.com/mastylolabs/172x-sweep/blob/main/SECURITY.md
+    about: Do not report security issues publicly. See SECURITY.md for private disclosure.
+  - name: 172X Sweep Overview
+    url: https://172x.ai/sweep
+    about: Product overview, safety model, and 172X ecosystem links.

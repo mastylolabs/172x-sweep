@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report incorrect classification, traversal edge case, or CLI error
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and why the observed result is unexpected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal directory layout and exact `sweep` command (please redact personal paths).
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, filesystem (APFS/ext4/etc.), Python version, and `172x-sweep` version.
+      placeholder: "macOS 15 (APFS), Python 3.12, 172x-sweep 0.1.0"
+    validations:
+      required: true
